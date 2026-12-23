@@ -16,9 +16,9 @@
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{
-  position:relative;isolation:isolate;overflow:hidden;
+  position:relative;isolation:isolate;overflow-x:hidden;overflow-y:auto;
   margin:0;min-height:100vh;min-height:100svh;
-  display:grid;place-items:center;padding:34px 18px;
+  display:grid;place-items:center;padding:24px 16px 30px;
   color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;
   background:linear-gradient(145deg,#07121d 0%,#050b12 58%,#03070c 100%);
 }
@@ -28,20 +28,22 @@ body::before,body::after{
   width: min(72vw,720px);height:min(72vw,720px);
   border-radius:50%;filter:blur(105px);opacity:.56;
   transform:translateZ(0);
+  animation:ambient-drift 14s ease-in-out infinite alternate;
 }
 body::before{
   top:-24%;left:-20%;
   background:radial-gradient(circle,rgba(0,153,255,.72) 0%,rgba(0,112,255,.35) 34%,rgba(0,112,255,0) 70%);
+  animation-delay:-5s;
 }
 body::after{
   right:-23%;bottom:-29%;
   background:radial-gradient(circle,rgba(0,204,255,.58) 0%,rgba(0,116,255,.29) 37%,rgba(0,116,255,0) 72%);
 }
-main{position:relative;z-index:1;width:min(100%,460px);text-align:center}
-.brand{margin:0 auto 27px}
+main{position:relative;z-index:1;width:min(100%,460px);text-align:center;animation:content-enter .85s cubic-bezier(.2,.75,.25,1) both}
+.brand{margin:0 auto 19px}
 .logo{
-  display:block;width:min(260px,70%);height:auto;object-fit:contain;
-  margin:0 auto 24px;filter:drop-shadow(0 8px 24px rgba(8,185,244,.17));
+  display:block;width:min(330px,88%);height:auto;max-height:112px;object-fit:contain;
+  margin:0 auto 13px;filter:drop-shadow(0 5px 22px rgba(8,185,244,.24));
 }
 .slogan{margin:0;color:#dce8f0;font-size:12px;font-weight:600;letter-spacing:1.8px}
 .intro{margin:9px 0 25px;color:var(--muted);font-size:12px;letter-spacing:.35px}
@@ -54,7 +56,15 @@ main{position:relative;z-index:1;width:min(100%,460px);text-align:center}
   color:var(--white);text-decoration:none;text-align:left;
   box-shadow:0 8px 25px rgba(0,0,0,.16);
   transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  animation:link-enter .65s cubic-bezier(.2,.75,.25,1) both;
 }
+.link:nth-child(1){animation-delay:.08s}
+.link:nth-child(2){animation-delay:.14s}
+.link:nth-child(3){animation-delay:.20s}
+.link:nth-child(4){animation-delay:.26s}
+.link:nth-child(5){animation-delay:.32s}
+.link:nth-child(6){animation-delay:.38s}
+.link:nth-child(7){animation-delay:.44s}
 .link::before{
   content:"";position:absolute;inset:0;z-index:-1;opacity:0;
   background:linear-gradient(100deg,rgba(8,185,244,.13),transparent 72%);
@@ -82,16 +92,28 @@ main{position:relative;z-index:1;width:min(100%,460px);text-align:center}
 .primary .detail,.primary .arrow{color:#06283b}
 .primary:hover{border-color:transparent;background:linear-gradient(105deg,#35caff,#2698ff)}
 footer{margin-top:27px;color:#657d8e;font-size:9px;letter-spacing:1.7px}
+@keyframes ambient-drift{
+  0%{transform:translate3d(-2%,0,0) scale(.96);opacity:.42}
+  100%{transform:translate3d(3%,4%,0) scale(1.08);opacity:.66}
+}
+@keyframes content-enter{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes link-enter{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
 @media(max-width:420px){
-  body{padding:25px 16px}
-  .logo{width:225px;margin-bottom:21px}
-  .brand{margin-bottom:22px}
-  .intro{margin-bottom:21px}
+  body{padding:19px 14px 25px}
+  .logo{width:min(300px,88%);max-height:100px;margin-bottom:11px}
+  .brand{margin-bottom:16px}
+  .intro{margin:7px 0 18px}
   .link{min-height:64px;padding:11px 14px}
   .label{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
