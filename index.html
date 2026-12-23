@@ -41,9 +41,11 @@ body::after{
 }
 main{position:relative;z-index:1;width:min(100%,460px);text-align:center;animation:content-enter .85s cubic-bezier(.2,.75,.25,1) both}
 .brand{margin:0 auto 19px}
+.logo-frame{position:relative;width:100%;height:140px;margin:0 auto 13px;overflow:hidden}
 .logo{
-  display:block;width:min(330px,88%);height:auto;max-height:112px;object-fit:contain;
-  margin:0 auto 13px;filter:drop-shadow(0 5px 22px rgba(8,185,244,.24));
+  position:absolute;display:block;width:460px;max-width:none;height:auto;
+  left:50%;top:-158px;transform:translateX(-50%);
+  filter:drop-shadow(0 5px 22px rgba(8,185,244,.24));
 }
 .slogan{margin:0;color:#dce8f0;font-size:12px;font-weight:600;letter-spacing:1.8px}
 .intro{margin:9px 0 25px;color:var(--muted);font-size:12px;letter-spacing:.35px}
@@ -106,7 +108,8 @@ footer{margin-top:27px;color:#657d8e;font-size:9px;letter-spacing:1.7px}
 }
 @media(max-width:420px){
   body{padding:19px 14px 25px}
-  .logo{width:min(300px,88%);max-height:100px;margin-bottom:11px}
+  .logo-frame{height:112px;margin-bottom:11px}
+  .logo{width:min(370px,calc(100vw - 28px));top:calc(-0.3433 * min(370px,calc(100vw - 28px)))}
   .brand{margin-bottom:16px}
   .intro{margin:7px 0 18px}
   .link{min-height:64px;padding:11px 14px}
@@ -120,7 +123,7 @@ footer{margin-top:27px;color:#657d8e;font-size:9px;letter-spacing:1.7px}
 <body>
 <main>
   <header class="brand">
-    <img class="logo" src="logo-jeyr.svg" alt="Logotipo de JEYR DESIGN" width="260">
+    <div class="logo-frame"><img class="logo" src="logo-jeyr.svg" alt="Logotipo de JEYR DESIGN" width="460"></div>
     <p class="slogan">Los mejores, con los mejores.</p>
     <p class="intro">Diseño · Fotografía · Producción audiovisual</p>
   </header>
